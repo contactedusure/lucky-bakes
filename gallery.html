@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Lucky Bakes</title>
+<meta name="description" content="Photos of Lucky's bakes: Lotus Biscoff cheesecake, brownies, milk bread, brioche, cinnamon knots, bagels, cakes and more.">
+<meta property="og:title" content="Gallery — Lucky Bakes">
+<meta property="og:description" content="A peek inside Lucky's kitchen.">
+<meta property="og:image" content="https://luckybakes.in/photos/lucky-chef-hero.jpg">
+<meta property="og:url" content="https://luckybakes.in/gallery.html">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#faf3e7">
+<link rel="canonical" href="https://luckybakes.in/gallery.html">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <a href="index.html" class="brand"><em>Lucky</em> Bakes</a>
+  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="events.html">Events</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html" class="active" aria-current="page">Gallery</a>
+    <a href="order.html">Order</a>
+    <a href="order.html#contact" class="cta">Get in Touch</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="page-head">
+  <div class="ph-label">~ fresh from the kitchen ~</div>
+  <h1>The <em>Gallery</em></h1>
+  <p>Tap any photo to see it bigger.</p>
+</header>
+
+<section id="gallery">
+  <div class="section-label reveal">~ my bakes ~</div>
+  <h2 class="section-title reveal">A peek inside <em>my kitchen</em></h2>
+
+  <div class="gallery-grid">
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-biscoff-cheesecake-new.jpg')">
+      <img loading="lazy" src="photos/lucky-biscoff-cheesecake-new.jpg" alt="Lotus Biscoff Cheesecake">
+      <div class="label">Lotus Biscoff Cheesecake</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/merchants-of-happiness-june20-2.jpg')">
+      <img loading="lazy" src="photos/merchants-of-happiness-june20-2.jpg" alt="Lucky at the Merchants of Happiness pop-up stall, Panchavati">
+      <div class="label">Merchants of Happiness ✦</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/brownies-event-lucky-bakes.jpg')">
+      <img loading="lazy" src="photos/brownies-event-lucky-bakes.jpg" alt="Fudgy chocolate brownies baked by Lakshyya — made from scratch for his pop-up stalls">
+      <div class="label">Chocolate Brownies</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-bread.jpg')">
+      <img loading="lazy" src="photos/lucky-bread.jpg" alt="Japanese milk bread fresh from the oven">
+      <div class="label">Japanese Milk Bread</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/brioche-bread-lucky-bakes.jpg')" title="Soft, golden, buttery brioche baked fresh by Lakshyya — perfect toasted, with butter, jam, or as a special breakfast treat.">
+      <img loading="lazy" src="photos/brioche-bread-lucky-bakes.jpg" alt="Fresh golden brioche bread baked by Lakshyya for Lucky Bakes">
+      <div class="label">Fresh Brioche Bread</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/burger-buns-lucky-bakes.jpg')">
+      <img loading="lazy" src="photos/burger-buns-lucky-bakes.jpg" alt="Soft, golden burger buns baked fresh by Lakshyya for Lucky Bakes">
+      <div class="label">Burger Buns</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-pizza.jpg')">
+      <img loading="lazy" src="photos/lucky-pizza.jpg" alt="Homemade pizza with basil">
+      <div class="label">Pizza</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/lucky-strawberry-dessert.jpg')">
+      <img loading="lazy" src="photos/lucky-strawberry-dessert.jpg" alt="Strawberry dessert">
+      <div class="label">Strawberry Tart</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-cake.jpg')">
+      <img loading="lazy" src="photos/lucky-cake.jpg" alt="Homemade cake">
+      <div class="label">Vanilla Cake</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/lucky-chef-hero.jpg')">
+      <img loading="lazy" src="photos/lucky-chef-hero.jpg" alt="Lucky in chef's apron">
+      <div class="label">Behind the Bakes</div>
+    </div>
+  </div>
+
+  <h3 class="gallery-subhead reveal">Fresh from the oven · Winter 2026</h3>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-cinnamon-knots.jpg')">
+      <img src="photos/lucky-cinnamon-knots.jpg" alt="Lucky holding a tray of golden cinnamon knot buns he baked" loading="lazy">
+      <div class="label">Cinnamon Knots</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/lucky-stall-past-popup.jpg')">
+      <img src="photos/lucky-stall-past-popup.jpg" alt="Lucky at a Lucky Bakes pop-up stall with brownies, cookies and chocolate fondue" loading="lazy">
+      <div class="label">At the Stall</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-lattice-pie.jpg')">
+      <img src="photos/lucky-lattice-pie.jpg" alt="Lucky holding a freshly baked lattice-top pie" loading="lazy">
+      <div class="label">Lattice Pie</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/lucky-bagels.jpg')">
+      <img src="photos/lucky-bagels.jpg" alt="Lucky holding a tray of homemade bagels" loading="lazy">
+      <div class="label">Homemade Bagels</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-granola-cups.jpg')">
+      <img src="photos/lucky-granola-cups.jpg" alt="Lucky holding a plate of granola cups topped with fresh fruit" loading="lazy">
+      <div class="label">Granola Fruit Cups</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/choco-chunk-cookies-tray.jpg')">
+      <img src="photos/choco-chunk-cookies-tray.jpg" alt="Tray of golden chocolate chunk cookies fresh from the oven" loading="lazy">
+      <div class="label">Choco Chunk Cookies</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/chocolate-flower-cake.jpg')">
+      <img src="photos/chocolate-flower-cake.jpg" alt="Layered chocolate cake dusted with cocoa and topped with edible flowers" loading="lazy">
+      <div class="label">Chocolate Cake</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/vanilla-sprinkle-cake.jpg')">
+      <img src="photos/vanilla-sprinkle-cake.jpg" alt="Vanilla cake with buttercream piping and rainbow sprinkles" loading="lazy">
+      <div class="label">Sprinkle Cake</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-banana-bread.jpg')">
+      <img src="photos/lucky-banana-bread.jpg" alt="Lucky with a loaf of freshly baked banana bread" loading="lazy">
+      <div class="label">Banana Bread</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/seeded-loaf.jpg')">
+      <img src="photos/seeded-loaf.jpg" alt="Homemade loaf topped with pumpkin, sesame and flax seeds" loading="lazy">
+      <div class="label">Seeded Loaf</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-sandwich.jpg')">
+      <img src="photos/lucky-sandwich.jpg" alt="Lucky with a sandwich made on a homemade bun" loading="lazy">
+      <div class="label">Sandwiches</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-slicing-milk-bread.jpg')">
+      <img src="photos/lucky-slicing-milk-bread.jpg" alt="Lucky slicing a freshly baked loaf of milk bread" loading="lazy">
+      <div class="label">Fresh Milk Bread</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/lucky-little-engineer.jpg')">
+      <img src="photos/lucky-little-engineer.jpg" alt="Lucky holding a miniature brick model house at an engineering activity zone" loading="lazy">
+      <div class="label">Little Engineer 🏗️</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/buns-in-the-oven.jpg')">
+      <img src="photos/buns-in-the-oven.jpg" alt="Sesame-topped buns baking in the oven" loading="lazy">
+      <div class="label">In the Oven</div>
+    </div>
+  </div>
+</section>
+
+<section class="page-cta">
+  <h2>Hungry <em>yet</em>?</h2>
+  <p>Every one of these was made from scratch. Want something baked for you?</p>
+  <div class="upcoming-buttons">
+    <a href="order.html" class="upcoming-btn">🛒 How to Order</a>
+    <a href="https://wa.me/919883630776" class="upcoming-btn secondary-link" target="_blank" rel="noopener">💬 WhatsApp Lucky</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-links">
+    <a href="index.html">Home</a>
+    <a href="events.html">Events</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="order.html">Order</a>
+  </div>
+  © Lucky Bakes · made with <span class="heart">♥</span> in Bengaluru · Lucky, age 12
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close photo">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

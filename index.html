@@ -8,948 +8,40 @@
 <meta property="og:title" content="Lucky Bakes — Hi, I'm Lucky!">
 <meta property="og:description" content="12-year-old baker. Everything from scratch. Even the Biscoff spread.">
 <meta property="og:image" content="https://luckybakes.in/photos/lucky-chef-hero.jpg">
-<meta property="og:url" content="https://luckybakes.in">
+<meta property="og:url" content="https://luckybakes.in/">
 <meta property="og:type" content="website">
-<link rel="canonical" href="https://luckybakes.in">
+<meta name="theme-color" content="#faf3e7">
+<link rel="canonical" href="https://luckybakes.in/">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍰</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Serif+Display&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --brown: #3a2418;
-  --brown-soft: #6b4423;
-  --gold: #c9a961;
-  --gold-warm: #8b5a2b;
-  --cream: #faf3e7;
-  --cream-deep: #f0e3cc;
-  --red: #b85450;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  background: var(--cream);
-  color: var(--brown);
-  font-size: 19px;
-  line-height: 1.65;
-  overflow-x: hidden;
-}
-
-/* === NAV === */
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  background: rgba(250, 243, 231, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(139, 90, 43, 0.15);
-  padding: 14px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-nav .brand {
-  font-family: 'DM Serif Display', serif;
-  font-size: 28px;
-  color: var(--brown);
-  text-decoration: none;
-}
-nav .brand em { color: var(--gold-warm); font-style: italic; }
-nav .nav-links {
-  display: flex;
-  gap: 28px;
-  align-items: center;
-}
-nav .nav-links a {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 17px;
-  color: var(--brown-soft);
-  text-decoration: none;
-  letter-spacing: 1px;
-  transition: color 0.2s;
-}
-nav .nav-links a:hover { color: var(--gold-warm); }
-nav .nav-links a.cta {
-  background: var(--brown);
-  color: var(--cream);
-  padding: 8px 18px;
-  border-radius: 24px;
-}
-nav .nav-links a.cta:hover { background: var(--gold-warm); color: white; }
-.menu-toggle { display: none; }
-
-/* === HERO === */
-.hero {
-  min-height: 100vh;
-  padding: 100px 24px 60px;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 60px;
-  align-items: center;
-  max-width: 1300px;
-  margin: 0 auto;
-  position: relative;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  top: 100px;
-  right: 0;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(212, 165, 116, 0.25) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-}
-.hero-text .greeting {
-  font-family: 'Caveat', cursive;
-  font-size: 42px;
-  color: var(--gold-warm);
-  margin-bottom: 8px;
-  display: inline-block;
-  animation: fadeUp 0.8s ease-out;
-}
-.hero-text h1 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(54px, 7vw, 96px);
-  line-height: 1;
-  color: var(--brown);
-  margin-bottom: 24px;
-  letter-spacing: -2px;
-  animation: fadeUp 0.8s ease-out 0.1s both;
-}
-.hero-text h1 em { color: var(--gold-warm); font-style: italic; }
-.hero-text .age-line {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 24px;
-  color: var(--brown-soft);
-  margin-bottom: 28px;
-  animation: fadeUp 0.8s ease-out 0.2s both;
-}
-.hero-text .intro-p {
-  font-size: 21px;
-  line-height: 1.65;
-  color: var(--brown);
-  margin-bottom: 18px;
-  animation: fadeUp 0.8s ease-out 0.3s both;
-}
-.hero-text .signature {
-  margin-top: 32px;
-  animation: fadeUp 0.8s ease-out 0.5s both;
-}
-.hero-text .signature-line {
-  font-family: 'Caveat', cursive;
-  font-size: 22px;
-  color: var(--brown-soft);
-}
-.hero-text .signature-name {
-  font-family: 'Caveat', cursive;
-  font-size: 56px;
-  color: var(--gold-warm);
-  line-height: 1;
-}
-
-.hero-image {
-  position: relative;
-  animation: fadeUp 1s ease-out 0.4s both;
-}
-.hero-image img {
-  width: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  display: block;
-  border-radius: 16px;
-  box-shadow:
-    0 30px 60px -20px rgba(58, 36, 24, 0.35),
-    0 0 0 8px white,
-    0 0 0 9px rgba(201, 169, 97, 0.4);
-  transform: rotate(2deg);
-}
-.hero-image .photo-tag {
-  position: absolute;
-  bottom: -20px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-  background: var(--cream);
-  padding: 8px 22px;
-  font-family: 'Caveat', cursive;
-  font-size: 22px;
-  color: var(--gold-warm);
-  border: 1px dashed var(--gold);
-  border-radius: 24px;
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* === SCROLL REVEAL === */
-.reveal {
-  opacity: 0;
-  transform: translateY(36px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
-
-/* === SECTIONS === */
-section {
-  padding: 80px 24px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.section-label {
-  font-family: 'Caveat', cursive;
-  font-size: 28px;
-  color: var(--gold);
-  text-align: center;
-  letter-spacing: 4px;
-  margin-bottom: 8px;
-}
-.section-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(40px, 5vw, 60px);
-  text-align: center;
-  color: var(--brown);
-  margin-bottom: 60px;
-  letter-spacing: -1px;
-  line-height: 1.1;
-}
-.section-title em { color: var(--gold-warm); font-style: italic; }
-
-/* === STORY === */
-.story {
-  background: linear-gradient(180deg, transparent 0%, rgba(240, 227, 204, 0.4) 50%, transparent 100%);
-  max-width: none;
-  padding: 100px 24px;
-}
-.story-inner {
-  max-width: 780px;
-  margin: 0 auto;
-}
-.story-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  align-items: start;
-  margin-top: 40px;
-}
-.story-text p {
-  margin-bottom: 22px;
-  font-size: 20px;
-  line-height: 1.7;
-}
-.story-text p:first-child::first-letter {
-  font-family: 'DM Serif Display', serif;
-  font-size: 64px;
-  float: left;
-  line-height: 1;
-  color: var(--gold-warm);
-  padding-right: 8px;
-  padding-top: 4px;
-}
-.story-text strong {
-  color: var(--gold-warm);
-  font-weight: 600;
-}
-.story-photos {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-.story-photos figure {
-  position: relative;
-}
-.story-photos img {
-  width: 100%;
-  border-radius: 12px;
-  box-shadow: 0 15px 30px -10px rgba(58, 36, 24, 0.3);
-  display: block;
-}
-.story-photos figure:nth-child(odd) img { transform: rotate(-1.5deg); }
-.story-photos figure:nth-child(even) img { transform: rotate(1.5deg); }
-.story-photos figcaption {
-  font-family: 'Caveat', cursive;
-  font-size: 20px;
-  color: var(--gold-warm);
-  text-align: center;
-  margin-top: 8px;
-}
-
-/* === WHAT MAKES ME DIFFERENT === */
-.different {
-  background: var(--brown);
-  color: var(--cream);
-  max-width: none;
-  padding: 100px 24px;
-}
-.different .section-label { color: var(--gold); }
-.different .section-title { color: var(--cream); }
-.different .section-title em { color: var(--gold); }
-.different-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 40px;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-.different-card {
-  text-align: center;
-  padding: 20px;
-}
-.different-card .icon {
-  font-size: 56px;
-  margin-bottom: 12px;
-}
-.different-card h3 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 26px;
-  color: var(--gold);
-  margin-bottom: 10px;
-  letter-spacing: 1px;
-}
-.different-card p {
-  font-size: 18px;
-  color: var(--cream);
-  line-height: 1.6;
-}
-
-/* === GALLERY === */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-}
-.gallery-item {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  aspect-ratio: 3/4;
-  cursor: pointer;
-  box-shadow: 0 12px 24px -8px rgba(58, 36, 24, 0.25);
-  transition: transform 0.4s ease;
-}
-.gallery-item:hover { transform: translateY(-6px); }
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-.gallery-item:hover img { transform: scale(1.05); }
-.gallery-item .label {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 24px 18px 16px;
-  background: linear-gradient(transparent, rgba(58, 36, 24, 0.85));
-  color: var(--cream);
-  font-family: 'DM Serif Display', serif;
-  font-size: 22px;
-  letter-spacing: 0.5px;
-}
-
-/* === EVENT === */
-.event-section {
-  background: linear-gradient(135deg, rgba(201, 169, 97, 0.15) 0%, rgba(184, 84, 80, 0.1) 100%);
-  max-width: none;
-  padding: 80px 24px;
-}
-.event-card {
-  max-width: 720px;
-  margin: 0 auto;
-  background: var(--cream);
-  border: 2px solid var(--gold);
-  border-radius: 16px;
-  padding: 50px 40px;
-  text-align: center;
-  position: relative;
-}
-.event-card::before, .event-card::after {
-  content: '✦';
-  position: absolute;
-  top: -16px;
-  font-size: 28px;
-  color: var(--gold);
-  background: var(--cream);
-  padding: 0 10px;
-}
-.event-card::before { left: 40px; }
-.event-card::after { right: 40px; }
-.event-badge {
-  display: inline-block;
-  background: var(--red);
-  color: white;
-  padding: 6px 18px;
-  border-radius: 20px;
-  font-family: 'DM Serif Display', serif;
-  font-size: 16px;
-  letter-spacing: 3px;
-  margin-bottom: 20px;
-}
-.event-card h2 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 44px;
-  color: var(--brown);
-  margin-bottom: 16px;
-  line-height: 1.1;
-}
-.event-card .when {
-  font-family: 'Caveat', cursive;
-  font-size: 32px;
-  color: var(--gold-warm);
-  margin-bottom: 8px;
-}
-.event-card .where {
-  font-style: italic;
-  font-size: 20px;
-  color: var(--brown-soft);
-  margin-bottom: 24px;
-}
-.event-card .menu-quick {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px 24px;
-  margin-bottom: 20px;
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px;
-  color: var(--brown);
-}
-.event-card .menu-quick span { white-space: nowrap; }
-.event-card .menu-quick .price { color: var(--gold-warm); }
-
-/* === CUSTOM ORDERS === */
-.orders-intro {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 50px;
-  font-size: 20px;
-  color: var(--brown-soft);
-  font-style: italic;
-}
-.orders-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
-  max-width: 900px;
-  margin: 0 auto;
-}
-.orders-col h3 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 28px;
-  color: var(--gold-warm);
-  margin-bottom: 18px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--gold);
-  letter-spacing: 1px;
-}
-.orders-col ul {
-  list-style: none;
-}
-.orders-col li {
-  padding: 8px 0;
-  font-size: 19px;
-  color: var(--brown);
-  position: relative;
-  padding-left: 24px;
-}
-.orders-col li::before {
-  content: '✦';
-  position: absolute;
-  left: 0;
-  top: 8px;
-  color: var(--gold);
-  font-size: 14px;
-}
-.weekend-note {
-  margin-top: 50px;
-  text-align: center;
-  font-family: 'Caveat', cursive;
-  font-size: 26px;
-  color: var(--gold-warm);
-}
-.weekend-note strong {
-  background: var(--gold);
-  color: white;
-  padding: 2px 12px;
-  border-radius: 12px;
-  font-family: 'DM Serif Display', serif;
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: 2px;
-}
-
-/* === CONTACT === */
-.contact-section {
-  background: var(--brown);
-  color: var(--cream);
-  max-width: none;
-  padding: 100px 24px;
-  text-align: center;
-}
-.contact-section .section-label { color: var(--gold); }
-.contact-section .section-title { color: var(--cream); }
-.contact-section .section-title em { color: var(--gold); }
-.contact-intro {
-  font-size: 22px;
-  color: var(--cream);
-  max-width: 600px;
-  margin: 0 auto 50px;
-  line-height: 1.6;
-}
-.contact-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 40px;
-}
-.contact-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 18px 32px;
-  background: var(--gold);
-  color: var(--brown);
-  text-decoration: none;
-  font-family: 'DM Serif Display', serif;
-  font-size: 20px;
-  border-radius: 30px;
-  letter-spacing: 1px;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.3);
-  cursor: pointer;
-  border: none;
-}
-.contact-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px -5px rgba(0, 0, 0, 0.4);
-}
-.contact-btn.secondary {
-  background: transparent;
-  color: var(--gold);
-  border: 2px solid var(--gold);
-}
-.contact-btn.secondary:hover {
-  background: var(--gold);
-  color: var(--brown);
-}
-.phone-line {
-  font-family: 'Caveat', cursive;
-  font-size: 32px;
-  color: var(--gold);
-  margin-top: 30px;
-}
-.phone-line a {
-  color: var(--gold);
-  text-decoration: none;
-  border-bottom: 1px dashed var(--gold);
-}
-
-/* === EVENT RECAP === */
-.recap-story {
-  max-width: 680px;
-  margin: 0 auto 60px;
-  text-align: center;
-}
-.recap-story p {
-  font-size: 20px;
-  line-height: 1.75;
-  color: var(--brown);
-  margin-bottom: 18px;
-}
-.recap-story p:first-child::first-letter {
-  font-family: 'DM Serif Display', serif;
-  font-size: 64px;
-  float: left;
-  line-height: 1;
-  color: var(--gold-warm);
-  padding-right: 8px;
-  padding-top: 4px;
-}
-.recap-story strong { color: var(--gold-warm); font-weight: 600; }
-.recap-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-}
-.recap-gallery .gallery-item .label {
-  font-size: 18px;
-}
-
-/* === UPCOMING EVENT BANNER === */
-.upcoming-banner {
-  background: linear-gradient(135deg, var(--brown) 0%, #4a2e1a 100%);
-  color: var(--cream);
-  max-width: none;
-  padding: 70px 24px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.upcoming-banner::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -20%;
-  width: 140%;
-  height: 200%;
-  background: radial-gradient(circle at 30% 50%, rgba(201, 169, 97, 0.12) 0%, transparent 50%);
-  pointer-events: none;
-}
-.upcoming-inner {
-  max-width: 720px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-.upcoming-badge {
-  display: inline-block;
-  background: var(--red);
-  color: white;
-  padding: 8px 22px;
-  border-radius: 24px;
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px;
-  letter-spacing: 3px;
-  margin-bottom: 24px;
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-.upcoming-inner h2 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(36px, 5vw, 52px);
-  color: var(--cream);
-  margin-bottom: 10px;
-  line-height: 1.15;
-}
-.upcoming-inner h2 em { color: var(--gold); font-style: italic; }
-.upcoming-date {
-  font-family: 'Caveat', cursive;
-  font-size: clamp(28px, 4vw, 38px);
-  color: var(--gold);
-  margin-bottom: 6px;
-}
-.upcoming-location {
-  font-style: italic;
-  font-size: 20px;
-  color: rgba(250, 243, 231, 0.8);
-  margin-bottom: 30px;
-}
-.upcoming-copy {
-  font-size: 20px;
-  line-height: 1.7;
-  color: var(--cream);
-  max-width: 600px;
-  margin: 0 auto 30px;
-}
-.upcoming-menu {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  margin-bottom: 36px;
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px;
-  color: var(--cream);
-}
-.upcoming-menu span {
-  white-space: nowrap;
-  background: rgba(255,255,255,0.08);
-  padding: 6px 16px;
-  border-radius: 20px;
-  border: 1px solid rgba(201, 169, 97, 0.3);
-}
-.upcoming-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-.upcoming-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 16px 28px;
-  background: var(--gold);
-  color: var(--brown);
-  text-decoration: none;
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px;
-  border-radius: 28px;
-  letter-spacing: 1px;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.35);
-}
-.upcoming-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.45);
-}
-.upcoming-btn.secondary-link {
-  background: transparent;
-  color: var(--gold);
-  border: 2px solid rgba(201, 169, 97, 0.5);
-  box-shadow: none;
-}
-.upcoming-btn.secondary-link:hover {
-  background: rgba(201, 169, 97, 0.15);
-}
-
-/* === FOOTER === */
-footer {
-  text-align: center;
-  padding: 40px 24px;
-  background: var(--cream-deep);
-  font-family: 'Caveat', cursive;
-  font-size: 22px;
-  color: var(--gold-warm);
-}
-footer .heart { color: var(--red); }
-
-/* === LIGHTBOX === */
-.lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(58, 36, 24, 0.95);
-  z-index: 200;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  cursor: pointer;
-}
-.lightbox.open { display: flex; }
-.lightbox img {
-  max-width: 90vw;
-  max-height: 90vh;
-  border-radius: 8px;
-}
-.lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  color: var(--cream);
-  font-size: 40px;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-/* === RESPONSIVE === */
-@media (max-width: 900px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding-top: 90px;
-    text-align: center;
-  }
-  .hero-image { order: -1; }
-  .hero-image img { max-width: 320px; transform: rotate(0); }
-  .story-grid { grid-template-columns: 1fr; gap: 30px; }
-  .orders-grid { grid-template-columns: 1fr; gap: 30px; }
-  .menu-toggle {
-    display: block;
-    background: none;
-    border: none;
-    font-size: 28px;
-    color: var(--brown);
-    cursor: pointer;
-  }
-  nav .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--cream);
-    flex-direction: column;
-    padding: 20px;
-    gap: 16px;
-    border-bottom: 1px solid var(--gold);
-  }
-  nav .nav-links.open { display: flex; }
-  .event-card { padding: 35px 24px; }
-  .event-card h2 { font-size: 32px; }
-  section { padding: 60px 20px; }
-}
-
-/* === DECEMBER UPDATE: UPCOMING EVENTS + BEYOND BAKING === */
-.upcoming-events {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  max-width: 920px;
-  margin: 0 auto 36px;
-  text-align: left;
-  position: relative;
-}
-.upcoming-event {
-  background: rgba(250, 243, 231, 0.07);
-  border: 1px solid rgba(201, 169, 97, 0.4);
-  border-radius: 16px;
-  padding: 28px 26px;
-}
-.upcoming-event .ue-date {
-  font-family: 'Caveat', cursive;
-  font-size: 32px;
-  color: var(--gold);
-  line-height: 1.1;
-}
-.upcoming-event h3 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 26px;
-  color: var(--cream);
-  margin: 6px 0 4px;
-  font-weight: 400;
-}
-.upcoming-event .ue-with {
-  font-style: italic;
-  color: var(--cream-deep);
-  font-size: 17px;
-  margin-bottom: 16px;
-}
-.upcoming-event ul { list-style: none; margin: 0 0 6px; padding: 0; }
-.upcoming-event li { font-size: 19px; padding: 3px 0; }
-.upcoming-event .ue-place { font-size: 18px; margin-bottom: 14px; }
-.upcoming-event .ue-tag {
-  display: inline-block;
-  background: var(--gold);
-  color: var(--brown);
-  font-size: 13px;
-  letter-spacing: 1.5px;
-  padding: 2px 10px;
-  border-radius: 20px;
-  margin-left: 6px;
-  white-space: nowrap;
-}
-.upcoming-event .ue-menu-title { font-family: 'Caveat', cursive; font-size: 22px; color: var(--gold); margin: 4px 0 2px; }
-.upcoming-event .ue-extras { font-size: 16px; font-style: italic; color: var(--cream-deep); margin-top: 12px; }
-.upcoming-event .ue-soon {
-  font-family: 'Caveat', cursive;
-  font-size: 22px;
-  color: var(--gold);
-}
-.upcoming-note {
-  font-size: 17px;
-  color: var(--cream-deep);
-  font-style: italic;
-  margin-bottom: 26px;
-  position: relative;
-}
-.upcoming-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px;
-  max-width: 720px;
-  margin: 0 auto 36px;
-  position: relative;
-}
-.upcoming-strip .gallery-item { aspect-ratio: 3/4; }
-.upcoming-strip .gallery-item .label { font-size: 17px; padding: 18px 12px 10px; }
-
-.beyond {
-  background: linear-gradient(180deg, transparent 0%, rgba(240, 227, 204, 0.4) 50%, transparent 100%);
-  max-width: none;
-  padding: 100px 24px;
-}
-.beyond-inner { max-width: 1000px; margin: 0 auto; }
-.beyond-intro {
-  max-width: 640px;
-  margin: -30px auto 50px;
-  text-align: center;
-  font-size: 21px;
-  color: var(--brown-soft);
-}
-.beyond-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 24px;
-}
-.beyond-card {
-  background: var(--cream);
-  border: 1px solid rgba(139, 90, 43, 0.25);
-  border-radius: 16px;
-  padding: 30px 22px;
-  text-align: center;
-  box-shadow: 0 12px 24px -12px rgba(58, 36, 24, 0.25);
-}
-.beyond-card .icon { font-size: 52px; margin-bottom: 8px; }
-.beyond-card h3 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 24px;
-  color: var(--brown);
-  font-weight: 400;
-  margin-bottom: 8px;
-}
-.beyond-card .badge {
-  display: inline-block;
-  background: var(--gold-warm);
-  color: var(--cream);
-  font-size: 14px;
-  letter-spacing: 1.5px;
-  padding: 3px 12px;
-  border-radius: 20px;
-  margin-bottom: 10px;
-}
-.beyond-card p { font-size: 18px; line-height: 1.55; }
-.gallery-subhead {
-  font-family: 'Caveat', cursive;
-  font-size: 34px;
-  color: var(--gold-warm);
-  text-align: center;
-  margin: 70px 0 28px;
-}
-.beyond-card .beyond-photo {
-  width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 14px;
-  cursor: pointer;
-}
-@media (max-width: 1100px) {
-  nav .nav-links { gap: 16px; }
-  nav .nav-links a { font-size: 15px; letter-spacing: 0.5px; }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+// Old single-page links (luckybakes.in/#orders etc.) -> new pages
+(function () {
+  var map = { june20: 'events.html', 'june20-recap': 'events.html', event: 'events.html', 'event-recap': 'events.html',
+              story: 'about.html', beyond: 'about.html', gallery: 'gallery.html', orders: 'order.html' };
+  var h = location.hash.replace('#', '');
+  if (h && map[h]) location.replace(map[h] + '#' + h);
+})();
+</script>
 </head>
 <body>
-
-<nav>
-  <a href="#top" class="brand"><em>Lucky</em> Bakes</a>
-  <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <a href="index.html" class="brand"><em>Lucky</em> Bakes</a>
+  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
   <div class="nav-links">
-    <a href="#upcoming">Coming Up</a>
-    <a href="#story">My Story</a>
-    <a href="#different">What's Different</a>
-    <a href="#beyond">Beyond Baking</a>
-    <a href="#gallery">My Bakes</a>
-    <a href="#june20">The Event</a>
-    <a href="#orders">Order</a>
-    <a href="#contact" class="cta">Get in Touch</a>
+    <a href="index.html" class="active" aria-current="page">Home</a>
+    <a href="events.html">Events</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="order.html">Order</a>
+    <a href="order.html#contact" class="cta">Get in Touch</a>
   </div>
 </nav>
 
+<main id="main">
 <section class="hero" id="top">
   <div class="hero-text">
     <div class="greeting">~ hi there ~</div>
@@ -964,13 +56,17 @@ footer .heart { color: var(--red); }
     <p class="intro-p">
       Welcome to <strong style="color: var(--gold-warm);">Lucky Bakes</strong>. ✨
     </p>
+    <div class="hero-cta">
+      <a href="#upcoming" class="btn">See what's coming up</a>
+      <a href="order.html" class="btn alt">Order a bake</a>
+    </div>
     <div class="signature">
       <div class="signature-line">— with love,</div>
       <div class="signature-name">Lucky</div>
     </div>
   </div>
   <div class="hero-image">
-    <img src="photos/lucky-chef-hero.jpg" alt="Lucky in his chef hat and apron">
+    <img loading="eager" src="photos/lucky-chef-hero.jpg" alt="Lucky in his chef hat and apron">
     <div class="photo-tag">that's me!</div>
   </div>
 </section>
@@ -1010,22 +106,22 @@ footer .heart { color: var(--red); }
 
     <div class="upcoming-strip">
       <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-sandwich.jpg')">
-        <img src="photos/lucky-sandwich.jpg" alt="Lucky with a freshly made sandwich on a homemade bun">
+        <img loading="lazy" src="photos/lucky-sandwich.jpg" alt="Lucky with a freshly made sandwich on a homemade bun">
         <div class="label">Sandwiches 🥪</div>
       </div>
       <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/sandwich-rolls.jpg')">
-        <img src="photos/sandwich-rolls.jpg" alt="Two freshly baked sandwich rolls on a baking tray">
+        <img loading="lazy" src="photos/sandwich-rolls.jpg" alt="Two freshly baked sandwich rolls on a baking tray">
         <div class="label">Fresh-baked rolls</div>
       </div>
       <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-stall-past-popup.jpg')">
-        <img src="photos/lucky-stall-past-popup.jpg" alt="Lucky at a previous Lucky Bakes pop-up stall with brownies, cookies and chocolate fondue">
+        <img loading="lazy" src="photos/lucky-stall-past-popup.jpg" alt="Lucky at a previous Lucky Bakes pop-up stall with brownies, cookies and chocolate fondue">
         <div class="label">A past stall 🍫</div>
       </div>
     </div>
 
     <p class="upcoming-note reveal">Entry to the Merry Makers Market is free. For Sabha timings and tickets, follow The Merchants of Happiness.</p>
 
-    <p class="reveal" style="font-family: 'Caveat', cursive; font-size: 22px; color: var(--gold); margin-bottom: 28px;">
+    <p class="reveal" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 22px; color: var(--gold); margin-bottom: 28px;">
       Everything from scratch, as always. See you there! 🧡
     </p>
 
@@ -1039,101 +135,6 @@ footer .heart { color: var(--red); }
       <a href="https://wa.me/919883630776" class="upcoming-btn secondary-link" target="_blank" rel="noopener">
         💬 Pre-order on WhatsApp
       </a>
-    </div>
-  </div>
-</section>
-
-<section class="event-section" id="june20">
-  <div class="event-card reveal">
-    <div class="event-badge" style="background: var(--gold-warm);">JUNE 20 · IT HAPPENED ✦</div>
-    <h2>Thank you,<br>Merchants of Happiness! 🎉</h2>
-    <div class="when">Saturday, 20th June 2026 · Panchavati, Malleswaram, Bengaluru</div>
-
-    <p style="font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--brown-soft); font-style: italic; margin-bottom: 20px;">What Lucky served:</p>
-    <div class="menu-quick">
-      <span>🍰 Biscoff Cheesecake</span>
-      <span>🍫 Chocolate Brownies</span>
-      <span>🍪 Choco Chunk Cookies</span>
-      <span>🍋 Hibiscus Lemonade</span>
-    </div>
-
-    <p style="font-family: 'Caveat', cursive; font-size: 28px; color: var(--gold-warm); margin-top: 16px;">
-      Sold out — twice in a row. 🎉
-    </p>
-  </div>
-</section>
-
-<section id="june20-recap" style="background: linear-gradient(180deg, transparent 0%, rgba(240,227,204,0.35) 50%, transparent 100%); max-width: none; padding: 100px 24px;">
-  <div style="max-width: 1100px; margin: 0 auto;">
-    <div class="section-label reveal">~ the day it happened again ~</div>
-    <h2 class="section-title reveal">Lucky Bakes at <em>Panchavati</em></h2>
-
-    <div class="recap-story reveal">
-      <p>
-        On 20 June, I was back at <strong>The Merchants of Happiness — A Summer of 100 Stories</strong>, this time under the trees at beautiful Panchavati, Malleswaram. A heritage building as the backdrop, stalls all around, and four hours of baking joy.
-      </p>
-      <p>
-        I brought my full menu — Biscoff Cheesecake, Chocolate Brownies, Choco Chunk Cookies, and Hibiscus Lemonade. The brownies went first. Then everything else followed.
-      </p>
-      <p>
-        <strong>Second pop-up. Second sold-out.</strong> Every treat gone, every customer happy. Thank you to everyone who came to find Lucky Bakes at Panchavati. 🧡
-      </p>
-    </div>
-
-    <div class="recap-gallery">
-      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/merchants-of-happiness-june20-2.jpg')">
-        <img src="photos/merchants-of-happiness-june20-2.jpg" alt="Lucky building his pyramid of Lucky Bakes boxes at Panchavati">
-        <div class="label">Ready to go 📦</div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/merchants-of-happiness-june20-1.jpg')">
-        <img src="photos/merchants-of-happiness-june20-1.jpg" alt="Lucky at his Lucky Bakes stall at the Merchants of Happiness event">
-        <div class="label">Lucky's stall 🍪</div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/merchants-of-happiness-june20-3.jpg')">
-        <img src="photos/merchants-of-happiness-june20-3.jpg" alt="Lucky with happy customers holding Lucky Bakes boxes at Panchavati">
-        <div class="label">Happy customers 🧡</div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/merchants-of-happiness-june20-4.jpg')">
-        <img src="photos/merchants-of-happiness-june20-4.jpg" alt="Lucky sharing a happy moment at his Lucky Bakes stall at The Merchants of Happiness event, Panchavati">
-        <div class="label">Happy moments 🧡</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="story" id="story">
-  <div class="story-inner">
-    <div class="section-label reveal">~ my story ~</div>
-    <h2 class="section-title reveal">How <em>Lucky Bakes</em> began</h2>
-
-    <div class="story-grid">
-      <div class="story-text reveal">
-        <p>
-          My real name is <strong>Lakshyya</strong>, but everyone calls me <strong>Lucky</strong>. I'm 12, I go to <strong>Inventure Academy</strong> in Bengaluru, and I live at <strong>Brigade Gateway</strong>.
-        </p>
-        <p>
-          I started baking when I was really young — I just loved watching how flour, butter, and sugar could turn into something magical in the oven.
-        </p>
-        <p>
-          I love sports too — <strong>football, cricket, basketball, table tennis</strong> — and being outdoors. But when the weekend comes, I'm not thinking about playgrounds. I'm thinking: <em>what am I going to bake this weekend?</em>
-        </p>
-        <p>
-          I've put up stalls at <strong>my school</strong> (Inventure Academy) and at <strong>my apartment complex</strong> (Brigade Gateway). And I've been part of pop-ups with <strong>The Merchants of Happiness</strong> too — two sold-out so far. Each one teaches me something new. Each one makes me better.
-        </p>
-        <p>
-          One day, I want to go to <strong>French bakery school</strong> and become a world-class baker. ✨ This is just the beginning.
-        </p>
-      </div>
-      <div class="story-photos reveal reveal-delay-2">
-        <figure>
-          <img src="photos/lucky-cake.jpg" alt="Lucky with a homemade cake">
-          <figcaption>fresh out of the oven</figcaption>
-        </figure>
-        <figure>
-          <img src="photos/lucky-bread.jpg" alt="Lucky with Japanese milk bread">
-          <figcaption>my Japanese milk bread</figcaption>
-        </figure>
-      </div>
     </div>
   </div>
 </section>
@@ -1166,257 +167,67 @@ footer .heart { color: var(--red); }
   </div>
 </section>
 
-<section class="beyond" id="beyond">
-  <div class="beyond-inner">
-    <div class="section-label reveal">~ beyond the oven ~</div>
-    <h2 class="section-title reveal">Not just <em>baking</em></h2>
-    <p class="beyond-intro reveal">When I'm not in the kitchen, you'll find me on a court or a field. Sports teach me the same things baking does — practice, patience and not giving up.</p>
-
-    <div class="beyond-grid">
-      <div class="beyond-card reveal reveal-delay-1">
-        <img class="beyond-photo" src="photos/lucky-table-tennis.jpg" alt="Lucky mid-serve at a table tennis table" loading="lazy" onclick="openLightbox('photos/lucky-table-tennis.jpg')">
-        <div class="icon">🏓</div>
-        <div class="badge">CHAMPION</div>
-        <h3>Table Tennis</h3>
-        <p>Under-15 Table Tennis Champion at the Brigade Club tournament.</p>
-      </div>
-      <div class="beyond-card reveal reveal-delay-2">
-        <div class="icon">🏀</div>
-        <h3>Basketball</h3>
-        <p>I play basketball and table tennis all year round — always up for a game.</p>
-      </div>
-      <div class="beyond-card reveal reveal-delay-3">
-        <div class="icon">🏅</div>
-        <h3>Sports Awards</h3>
-        <p>I've won several sports awards along the way — every one earned by showing up and practising.</p>
-      </div>
-      <div class="beyond-card reveal reveal-delay-4">
-        <div class="icon">⚽🏏</div>
-        <h3>Football &amp; Cricket</h3>
-        <p>Outdoors, with friends, whenever I can. Team sports keep me hungry — for everything.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="section-label reveal">~ my bakes ~</div>
-  <h2 class="section-title reveal">A peek inside <em>my kitchen</em></h2>
+<section class="highlights" id="highlights">
+  <div class="section-label reveal">~ fresh from my kitchen ~</div>
+  <h2 class="section-title reveal">A little <em>taste</em></h2>
 
   <div class="gallery-grid">
     <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-biscoff-cheesecake-new.jpg')">
-      <img src="photos/lucky-biscoff-cheesecake-new.jpg" alt="Lotus Biscoff Cheesecake">
+      <img src="photos/lucky-biscoff-cheesecake-new.jpg" alt="Lotus Biscoff Cheesecake" loading="lazy">
       <div class="label">Lotus Biscoff Cheesecake</div>
     </div>
-    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/merchants-of-happiness-june20-2.jpg')">
-      <img src="photos/merchants-of-happiness-june20-2.jpg" alt="Lucky at the Merchants of Happiness pop-up stall, Panchavati">
-      <div class="label">Merchants of Happiness ✦</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/brownies-event-lucky-bakes.jpg')">
-      <img src="photos/brownies-event-lucky-bakes.jpg" alt="Fudgy chocolate brownies baked by Lakshyya — made from scratch for his pop-up stalls">
-      <div class="label">Chocolate Brownies</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-bread.jpg')">
-      <img src="photos/lucky-bread.jpg" alt="Japanese milk bread fresh from the oven">
-      <div class="label">Japanese Milk Bread</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/brioche-bread-lucky-bakes.jpg')" title="Soft, golden, buttery brioche baked fresh by Lakshyya — perfect toasted, with butter, jam, or as a special breakfast treat.">
-      <img src="photos/brioche-bread-lucky-bakes.jpg" alt="Fresh golden brioche bread baked by Lakshyya for Lucky Bakes">
-      <div class="label">Fresh Brioche Bread</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/burger-buns-lucky-bakes.jpg')">
-      <img src="photos/burger-buns-lucky-bakes.jpg" alt="Soft, golden burger buns baked fresh by Lakshyya for Lucky Bakes">
-      <div class="label">Burger Buns</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-pizza.jpg')">
-      <img src="photos/lucky-pizza.jpg" alt="Homemade pizza with basil">
-      <div class="label">Pizza</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/lucky-strawberry-dessert.jpg')">
-      <img src="photos/lucky-strawberry-dessert.jpg" alt="Strawberry dessert">
-      <div class="label">Strawberry Tart</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-cake.jpg')">
-      <img src="photos/lucky-cake.jpg" alt="Homemade cake">
-      <div class="label">Vanilla Cake</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/lucky-chef-hero.jpg')">
-      <img src="photos/lucky-chef-hero.jpg" alt="Lucky in chef's apron">
-      <div class="label">Behind the Bakes</div>
-    </div>
-  </div>
-
-  <h3 class="gallery-subhead reveal">Fresh from the oven · Winter 2026</h3>
-  <div class="gallery-grid">
-    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-cinnamon-knots.jpg')">
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/lucky-cinnamon-knots.jpg')">
       <img src="photos/lucky-cinnamon-knots.jpg" alt="Lucky holding a tray of golden cinnamon knot buns he baked" loading="lazy">
       <div class="label">Cinnamon Knots</div>
     </div>
-    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/lucky-stall-past-popup.jpg')">
-      <img src="photos/lucky-stall-past-popup.jpg" alt="Lucky at a Lucky Bakes pop-up stall with brownies, cookies and chocolate fondue" loading="lazy">
-      <div class="label">At the Stall</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-lattice-pie.jpg')">
-      <img src="photos/lucky-lattice-pie.jpg" alt="Lucky holding a freshly baked lattice-top pie" loading="lazy">
-      <div class="label">Lattice Pie</div>
+    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/brownies-event-lucky-bakes.jpg')">
+      <img src="photos/brownies-event-lucky-bakes.jpg" alt="Fudgy chocolate brownies baked by Lakshyya — made from scratch for his pop-up stalls" loading="lazy">
+      <div class="label">Chocolate Brownies</div>
     </div>
     <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/lucky-bagels.jpg')">
       <img src="photos/lucky-bagels.jpg" alt="Lucky holding a tray of homemade bagels" loading="lazy">
       <div class="label">Homemade Bagels</div>
     </div>
-    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-granola-cups.jpg')">
-      <img src="photos/lucky-granola-cups.jpg" alt="Lucky holding a plate of granola cups topped with fresh fruit" loading="lazy">
-      <div class="label">Granola Fruit Cups</div>
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-lattice-pie.jpg')">
+      <img src="photos/lucky-lattice-pie.jpg" alt="Lucky holding a freshly baked lattice-top pie" loading="lazy">
+      <div class="label">Lattice Pie</div>
     </div>
-    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/choco-chunk-cookies-tray.jpg')">
-      <img src="photos/choco-chunk-cookies-tray.jpg" alt="Tray of golden chocolate chunk cookies fresh from the oven" loading="lazy">
-      <div class="label">Choco Chunk Cookies</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/chocolate-flower-cake.jpg')">
-      <img src="photos/chocolate-flower-cake.jpg" alt="Layered chocolate cake dusted with cocoa and topped with edible flowers" loading="lazy">
-      <div class="label">Chocolate Cake</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/vanilla-sprinkle-cake.jpg')">
-      <img src="photos/vanilla-sprinkle-cake.jpg" alt="Vanilla cake with buttercream piping and rainbow sprinkles" loading="lazy">
-      <div class="label">Sprinkle Cake</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-banana-bread.jpg')">
-      <img src="photos/lucky-banana-bread.jpg" alt="Lucky with a loaf of freshly baked banana bread" loading="lazy">
-      <div class="label">Banana Bread</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/seeded-loaf.jpg')">
-      <img src="photos/seeded-loaf.jpg" alt="Homemade loaf topped with pumpkin, sesame and flax seeds" loading="lazy">
-      <div class="label">Seeded Loaf</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-sandwich.jpg')">
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/lucky-sandwich.jpg')">
       <img src="photos/lucky-sandwich.jpg" alt="Lucky with a sandwich made on a homemade bun" loading="lazy">
       <div class="label">Sandwiches</div>
     </div>
-    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-slicing-milk-bread.jpg')">
-      <img src="photos/lucky-slicing-milk-bread.jpg" alt="Lucky slicing a freshly baked loaf of milk bread" loading="lazy">
-      <div class="label">Fresh Milk Bread</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/lucky-little-engineer.jpg')">
-      <img src="photos/lucky-little-engineer.jpg" alt="Lucky holding a miniature brick model house at an engineering activity zone" loading="lazy">
-      <div class="label">Little Engineer 🏗️</div>
-    </div>
-    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/buns-in-the-oven.jpg')">
-      <img src="photos/buns-in-the-oven.jpg" alt="Sesame-topped buns baking in the oven" loading="lazy">
-      <div class="label">In the Oven</div>
-    </div>
   </div>
+  <div class="center-cta reveal"><a href="gallery.html" class="btn">See the full gallery →</a></div>
 </section>
 
-<section class="event-section" id="event">
-  <div class="event-card reveal">
-    <div class="event-badge" style="background: var(--gold-warm);">MAY 16 · IT HAPPENED ✦</div>
-    <h2>Thank you,<br>CSE × Merchants of Happiness</h2>
-    <div class="when">Saturday, 16 May 2026 · Padukone–Dravid Centre for Sports Excellence, Bengaluru</div>
-
-    <p style="font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--brown-soft); font-style: italic; margin-bottom: 20px;">What Lucky served:</p>
-    <div class="menu-quick">
-      <span>🍰 Biscoff Cheesecake <span class="price">₹249</span></span>
-      <span>🍫 Brownie <span class="price">₹99</span></span>
-      <span>🍪 Choco Chunk Cookie <span class="price">₹59</span></span>
-      <span>🍋 Hibiscus Lemonade <span class="price">₹50</span></span>
-    </div>
-
-    <p style="font-family: 'Caveat', cursive; font-size: 28px; color: var(--gold-warm); margin-top: 16px;">
-      95 treats. Sold out. 🎉
-    </p>
-  </div>
-</section>
-
-<section id="event-recap" style="background: linear-gradient(180deg, transparent 0%, rgba(240,227,204,0.35) 50%, transparent 100%); max-width: none; padding: 100px 24px;">
-  <div style="max-width: 1100px; margin: 0 auto;">
-    <div class="section-label reveal">~ the day it happened ~</div>
-    <h2 class="section-title reveal">Lucky's First <em>Big Stall</em></h2>
-
-    <div class="recap-story reveal">
-      <p>
-        On 16 May, I set up my stall at the <strong>Padukone–Dravid Centre for Sports Excellence</strong> for the CSE × Merchants of Happiness Community Day. It was the biggest crowd I'd ever baked for.
-      </p>
-      <p>
-        I spent the whole week before baking, prepping, and making sure every single thing was from scratch — the Biscoff spread, the cream cheese, the hibiscus lemonade with real flowers. Everything.
-      </p>
-      <p>
-        <strong>All 95 treats sold out.</strong> I couldn't believe it. Thank you to everyone who stopped by, tried my food, and believed in Lucky Bakes. This is just the beginning. 🧡
-      </p>
-    </div>
-
-    <div class="recap-gallery">
-      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/event-01.jpg')">
-        <img src="photos/event-01.jpg" alt="Lucky at his stall ready to serve">
-        <div class="label">Ready to serve 🍪</div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/event-02.jpg')">
-        <img src="photos/event-02.jpg" alt="Lucky behind the Lucky Bakes counter">
-        <div class="label">The full spread</div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/event-03.jpg')">
-        <img src="photos/event-03.jpg" alt="Lucky serving a happy customer">
-        <div class="label">Happy customers 🧡</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="orders">
-  <div class="section-label reveal">~ custom orders ~</div>
-  <h2 class="section-title reveal">Want me to bake <em>something</em>?</h2>
-
-  <p class="orders-intro reveal">
-    Birthday cake? Bread for the week? Brownies for a party? Just ask. I bake the whole menu below — and probably more.
-  </p>
-
-  <div class="orders-grid">
-    <div class="orders-col reveal reveal-delay-1">
-      <h3>🍞 Breads</h3>
-      <ul>
-        <li>Japanese Milk Bread</li>
-        <li>Brioche Bread</li>
-        <li>Banana Bread</li>
-        <li>Burger Buns</li>
-        <li>Subway-style Sandwich Bread</li>
-        <li>Bruschetta Bread</li>
-        <li>Cinnamon Knots</li>
-        <li>Bagels</li>
-        <li>Seeded Loaf</li>
-      </ul>
-    </div>
-    <div class="orders-col reveal reveal-delay-2">
-      <h3>🍰 Sweets</h3>
-      <ul>
-        <li>Lotus Biscoff Cheesecake</li>
-        <li>Chocolate Brownies</li>
-        <li>Choco Chunk Cookies</li>
-        <li>Cakes (custom flavours)</li>
-        <li>Strawberry Tarts</li>
-        <li>Chocolate Cake</li>
-        <li>Lattice Pie</li>
-        <li>Granola Fruit Cups</li>
-        <li>Nutella Sandwich</li>
-      </ul>
-    </div>
-    <div class="orders-col reveal reveal-delay-3">
-      <h3>🍔 Savoury</h3>
-      <ul>
-        <li>Homemade Pizza</li>
-        <li>Sandwiches</li>
-        <li>Burgers (with my McDonald's-style sauce)</li>
-      </ul>
-    </div>
-    <div class="orders-col reveal reveal-delay-4">
-      <h3>🍋 Sips</h3>
-      <ul>
-        <li>Hibiscus Lemonade (real flowers!)</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="weekend-note reveal">
-    <strong>WEEKENDS ONLY</strong><br>
-    Place orders by Thursday for the weekend
+<section class="explore" id="explore">
+  <div class="section-label reveal">~ look around ~</div>
+  <h2 class="section-title reveal">Where to <em>next</em>?</h2>
+  <div class="explore-grid">
+    <a href="events.html" class="explore-card reveal reveal-delay-1">
+      <div class="icon">🎪</div>
+      <h3>Events</h3>
+      <p>Pop-ups past and coming up — with all the sold-out stories.</p>
+      <span class="go">see events →</span>
+    </a>
+    <a href="about.html" class="explore-card reveal reveal-delay-2">
+      <div class="icon">👨‍🍳</div>
+      <h3>About Lucky</h3>
+      <p>My story, and what I get up to beyond the oven.</p>
+      <span class="go">meet me →</span>
+    </a>
+    <a href="gallery.html" class="explore-card reveal reveal-delay-3">
+      <div class="icon">📸</div>
+      <h3>Gallery</h3>
+      <p>Cakes, breads, cookies and more — fresh from the oven.</p>
+      <span class="go">peek inside →</span>
+    </a>
+    <a href="order.html" class="explore-card reveal reveal-delay-4">
+      <div class="icon">🛒</div>
+      <h3>Order</h3>
+      <p>The full menu, and how to place a custom order.</p>
+      <span class="go">order now →</span>
+    </a>
   </div>
 </section>
 
@@ -1441,52 +252,28 @@ footer .heart { color: var(--red); }
     or call: <a href="tel:+919883630776">+91 98836 30776</a>
   </div>
 
-  <p class="reveal" style="margin-top: 40px; font-family: 'Caveat', cursive; font-size: 24px; color: var(--gold);">
+  <p class="reveal" style="margin-top: 40px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 24px; color: var(--gold);">
     Thank you for being part of this journey 💛
   </p>
 </section>
+</main>
 
 <footer>
+  <div class="foot-links">
+    <a href="index.html">Home</a>
+    <a href="events.html">Events</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="order.html">Order</a>
+  </div>
   © Lucky Bakes · made with <span class="heart">♥</span> in Bengaluru · Lucky, age 12
 </footer>
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close photo">×</button>
   <img id="lightbox-img" src="" alt="">
 </div>
 
-<script>
-  // Lightbox
-  function openLightbox(src) {
-    document.getElementById('lightbox-img').src = src;
-    document.getElementById('lightbox').classList.add('open');
-  }
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-  }
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeLightbox();
-  });
-
-  // Mobile nav close on link click
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.querySelector('.nav-links').classList.remove('open');
-    });
-  });
-
-  // Scroll reveal with IntersectionObserver
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-</script>
-
+<script src="site.js"></script>
 </body>
 </html>
