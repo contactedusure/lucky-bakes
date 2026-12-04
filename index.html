@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lucky Bakes — Hi, I'm Lucky!</title>
-<meta name="description" content="Hi! I'm Lucky, an 11-year-old baker from Bengaluru. Everything I make is from scratch — even the Biscoff spread. Welcome to Lucky Bakes.">
+<meta name="description" content="Hi! I'm Lucky, a 12-year-old baker from Bengaluru. Everything I make is from scratch — even the Biscoff spread. Welcome to Lucky Bakes.">
 <meta property="og:title" content="Lucky Bakes — Hi, I'm Lucky!">
-<meta property="og:description" content="11-year-old baker. Everything from scratch. Even the Biscoff spread.">
+<meta property="og:description" content="12-year-old baker. Everything from scratch. Even the Biscoff spread.">
 <meta property="og:image" content="https://luckybakes.in/photos/lucky-chef-hero.jpg">
 <meta property="og:url" content="https://luckybakes.in">
 <meta property="og:type" content="website">
@@ -919,6 +919,14 @@ footer .heart { color: var(--red); }
   text-align: center;
   margin: 70px 0 28px;
 }
+.beyond-card .beyond-photo {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
 @media (max-width: 1100px) {
   nav .nav-links { gap: 16px; }
   nav .nav-links a { font-size: 15px; letter-spacing: 0.5px; }
@@ -946,7 +954,7 @@ footer .heart { color: var(--red); }
   <div class="hero-text">
     <div class="greeting">~ hi there ~</div>
     <h1>I'm <em>Lucky</em>.<br>I bake.</h1>
-    <div class="age-line">11 years old · Inventure Academy, Bengaluru</div>
+    <div class="age-line">12 years old · Inventure Academy, Bengaluru</div>
     <p class="intro-p">
       Most kids my age want to play on weekends. I want to bake.
     </p>
@@ -995,7 +1003,7 @@ footer .heart { color: var(--red); }
         <h3>The Night the Children Led — Round 2</h3>
         <div class="ue-with">A child-led Christmas evening market, curated by The Merchants of Happiness</div>
         <div class="ue-place">📍 Sabha Blr, Kamaraj Road, Bengaluru</div>
-        <p class="ue-soon">Lucky's menu coming soon — follow along! 🧡</p>
+        <p class="ue-soon">Lucky's menu: a big surprise! 🎁 Coming soon…</p>
         <p class="ue-extras">Exact timings and tickets will be shared by The Merchants of Happiness.</p>
       </div>
     </div>
@@ -1085,6 +1093,10 @@ footer .heart { color: var(--red); }
         <img src="photos/merchants-of-happiness-june20-3.jpg" alt="Lucky with happy customers holding Lucky Bakes boxes at Panchavati">
         <div class="label">Happy customers 🧡</div>
       </div>
+      <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/merchants-of-happiness-june20-4.jpg')">
+        <img src="photos/merchants-of-happiness-june20-4.jpg" alt="Lucky sharing a happy moment at his Lucky Bakes stall at The Merchants of Happiness event, Panchavati">
+        <div class="label">Happy moments 🧡</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1097,7 +1109,7 @@ footer .heart { color: var(--red); }
     <div class="story-grid">
       <div class="story-text reveal">
         <p>
-          My real name is <strong>Lakshyya</strong>, but everyone calls me <strong>Lucky</strong>. I'm 11, I go to <strong>Inventure Academy</strong> in Bengaluru, and I live at <strong>Brigade Gateway</strong>.
+          My real name is <strong>Lakshyya</strong>, but everyone calls me <strong>Lucky</strong>. I'm 12, I go to <strong>Inventure Academy</strong> in Bengaluru, and I live at <strong>Brigade Gateway</strong>.
         </p>
         <p>
           I started baking when I was really young — I just loved watching how flour, butter, and sugar could turn into something magical in the oven.
@@ -1162,6 +1174,7 @@ footer .heart { color: var(--red); }
 
     <div class="beyond-grid">
       <div class="beyond-card reveal reveal-delay-1">
+        <img class="beyond-photo" src="photos/lucky-table-tennis.jpg" alt="Lucky mid-serve at a table tennis table" loading="lazy" onclick="openLightbox('photos/lucky-table-tennis.jpg')">
         <div class="icon">🏓</div>
         <div class="badge">CHAMPION</div>
         <h3>Table Tennis</h3>
@@ -1170,7 +1183,7 @@ footer .heart { color: var(--red); }
       <div class="beyond-card reveal reveal-delay-2">
         <div class="icon">🏀</div>
         <h3>Basketball</h3>
-        <p>Always up for a game — basketball is one of my favourite ways to spend a weekend.</p>
+        <p>I play basketball and table tennis all year round — always up for a game.</p>
       </div>
       <div class="beyond-card reveal reveal-delay-3">
         <div class="icon">🏅</div>
@@ -1278,6 +1291,14 @@ footer .heart { color: var(--red); }
     <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-sandwich.jpg')">
       <img src="photos/lucky-sandwich.jpg" alt="Lucky with a sandwich made on a homemade bun" loading="lazy">
       <div class="label">Sandwiches</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-slicing-milk-bread.jpg')">
+      <img src="photos/lucky-slicing-milk-bread.jpg" alt="Lucky slicing a freshly baked loaf of milk bread" loading="lazy">
+      <div class="label">Fresh Milk Bread</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/lucky-little-engineer.jpg')">
+      <img src="photos/lucky-little-engineer.jpg" alt="Lucky holding a miniature brick model house at an engineering activity zone" loading="lazy">
+      <div class="label">Little Engineer 🏗️</div>
     </div>
     <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/buns-in-the-oven.jpg')">
       <img src="photos/buns-in-the-oven.jpg" alt="Sesame-topped buns baking in the oven" loading="lazy">
@@ -1426,7 +1447,7 @@ footer .heart { color: var(--red); }
 </section>
 
 <footer>
-  © Lucky Bakes · made with <span class="heart">♥</span> in Bengaluru · Lucky, age 11
+  © Lucky Bakes · made with <span class="heart">♥</span> in Bengaluru · Lucky, age 12
 </footer>
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
