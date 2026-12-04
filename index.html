@@ -792,6 +792,137 @@ footer .heart { color: var(--red); }
   .event-card h2 { font-size: 32px; }
   section { padding: 60px 20px; }
 }
+
+/* === DECEMBER UPDATE: UPCOMING EVENTS + BEYOND BAKING === */
+.upcoming-events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 920px;
+  margin: 0 auto 36px;
+  text-align: left;
+  position: relative;
+}
+.upcoming-event {
+  background: rgba(250, 243, 231, 0.07);
+  border: 1px solid rgba(201, 169, 97, 0.4);
+  border-radius: 16px;
+  padding: 28px 26px;
+}
+.upcoming-event .ue-date {
+  font-family: 'Caveat', cursive;
+  font-size: 32px;
+  color: var(--gold);
+  line-height: 1.1;
+}
+.upcoming-event h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  color: var(--cream);
+  margin: 6px 0 4px;
+  font-weight: 400;
+}
+.upcoming-event .ue-with {
+  font-style: italic;
+  color: var(--cream-deep);
+  font-size: 17px;
+  margin-bottom: 16px;
+}
+.upcoming-event ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.upcoming-event li { font-size: 19px; padding: 3px 0; }
+.upcoming-event .ue-place { font-size: 18px; margin-bottom: 14px; }
+.upcoming-event .ue-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--brown);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.upcoming-event .ue-menu-title { font-family: 'Caveat', cursive; font-size: 22px; color: var(--gold); margin: 4px 0 2px; }
+.upcoming-event .ue-extras { font-size: 16px; font-style: italic; color: var(--cream-deep); margin-top: 12px; }
+.upcoming-event .ue-soon {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: var(--gold);
+}
+.upcoming-note {
+  font-size: 17px;
+  color: var(--cream-deep);
+  font-style: italic;
+  margin-bottom: 26px;
+  position: relative;
+}
+.upcoming-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto 36px;
+  position: relative;
+}
+.upcoming-strip .gallery-item { aspect-ratio: 3/4; }
+.upcoming-strip .gallery-item .label { font-size: 17px; padding: 18px 12px 10px; }
+
+.beyond {
+  background: linear-gradient(180deg, transparent 0%, rgba(240, 227, 204, 0.4) 50%, transparent 100%);
+  max-width: none;
+  padding: 100px 24px;
+}
+.beyond-inner { max-width: 1000px; margin: 0 auto; }
+.beyond-intro {
+  max-width: 640px;
+  margin: -30px auto 50px;
+  text-align: center;
+  font-size: 21px;
+  color: var(--brown-soft);
+}
+.beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+}
+.beyond-card {
+  background: var(--cream);
+  border: 1px solid rgba(139, 90, 43, 0.25);
+  border-radius: 16px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 12px 24px -12px rgba(58, 36, 24, 0.25);
+}
+.beyond-card .icon { font-size: 52px; margin-bottom: 8px; }
+.beyond-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  color: var(--brown);
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.beyond-card .badge {
+  display: inline-block;
+  background: var(--gold-warm);
+  color: var(--cream);
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.beyond-card p { font-size: 18px; line-height: 1.55; }
+.gallery-subhead {
+  font-family: 'Caveat', cursive;
+  font-size: 34px;
+  color: var(--gold-warm);
+  text-align: center;
+  margin: 70px 0 28px;
+}
+@media (max-width: 1100px) {
+  nav .nav-links { gap: 16px; }
+  nav .nav-links a { font-size: 15px; letter-spacing: 0.5px; }
+}
 </style>
 </head>
 <body>
@@ -800,8 +931,10 @@ footer .heart { color: var(--red); }
   <a href="#top" class="brand"><em>Lucky</em> Bakes</a>
   <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
   <div class="nav-links">
+    <a href="#upcoming">Coming Up</a>
     <a href="#story">My Story</a>
     <a href="#different">What's Different</a>
+    <a href="#beyond">Beyond Baking</a>
     <a href="#gallery">My Bakes</a>
     <a href="#june20">The Event</a>
     <a href="#orders">Order</a>
@@ -831,6 +964,74 @@ footer .heart { color: var(--red); }
   <div class="hero-image">
     <img src="photos/lucky-chef-hero.jpg" alt="Lucky in his chef hat and apron">
     <div class="photo-tag">that's me!</div>
+  </div>
+</section>
+
+<section class="upcoming-banner" id="upcoming">
+  <div class="upcoming-inner" style="max-width: 980px;">
+    <div class="upcoming-badge reveal">COMING UP · DECEMBER</div>
+    <h2 class="reveal">Two <em>pop-ups</em> this December ✨</h2>
+    <p class="upcoming-copy reveal" style="max-width: 640px; margin-left: auto; margin-right: auto;">
+      Both with <strong style="color: var(--gold);">The Merchants of Happiness</strong> — India's first child-led pop-up, where kids run the stalls. Come say hi, grab a bite, and meet the baker!
+    </p>
+
+    <div class="upcoming-events">
+      <div class="upcoming-event reveal reveal-delay-1">
+        <div class="ue-date">Sunday, 6 December · <span style="white-space: nowrap;">12 PM – 7 PM</span></div>
+        <h3>The Merry Makers Market</h3>
+        <div class="ue-with">BCC Carnival in collaboration with The Merchants of Happiness</div>
+        <div class="ue-place">📍 Bangalore Creative Circus, Yeshwantpur <span class="ue-tag">FREE ENTRY</span></div>
+        <p class="ue-menu-title">Lucky's stall:</p>
+        <ul>
+          <li>🥪 Sandwiches</li>
+          <li>🌰 Nutella Sandwich</li>
+          <li>🍫 Brownies</li>
+          <li>🍋 Hibiscus Lemonade</li>
+        </ul>
+        <p class="ue-extras">Conscious market · activities · workshops · live performances · farm-to-table food · games · pet friendly</p>
+      </div>
+      <div class="upcoming-event reveal reveal-delay-2">
+        <div class="ue-date">Saturday, 19 December · Evening</div>
+        <h3>The Night the Children Led — Round 2</h3>
+        <div class="ue-with">A child-led Christmas evening market, curated by The Merchants of Happiness</div>
+        <div class="ue-place">📍 Sabha Blr, Kamaraj Road, Bengaluru</div>
+        <p class="ue-soon">Lucky's menu coming soon — follow along! 🧡</p>
+        <p class="ue-extras">Exact timings and tickets will be shared by The Merchants of Happiness.</p>
+      </div>
+    </div>
+
+    <div class="upcoming-strip">
+      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-sandwich.jpg')">
+        <img src="photos/lucky-sandwich.jpg" alt="Lucky with a freshly made sandwich on a homemade bun">
+        <div class="label">Sandwiches 🥪</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/sandwich-rolls.jpg')">
+        <img src="photos/sandwich-rolls.jpg" alt="Two freshly baked sandwich rolls on a baking tray">
+        <div class="label">Fresh-baked rolls</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-stall-past-popup.jpg')">
+        <img src="photos/lucky-stall-past-popup.jpg" alt="Lucky at a previous Lucky Bakes pop-up stall with brownies, cookies and chocolate fondue">
+        <div class="label">A past stall 🍫</div>
+      </div>
+    </div>
+
+    <p class="upcoming-note reveal">Entry to the Merry Makers Market is free. For Sabha timings and tickets, follow The Merchants of Happiness.</p>
+
+    <p class="reveal" style="font-family: 'Caveat', cursive; font-size: 22px; color: var(--gold); margin-bottom: 28px;">
+      Everything from scratch, as always. See you there! 🧡
+    </p>
+
+    <div class="upcoming-buttons reveal">
+      <a href="https://www.instagram.com/the_merchants_of_happiness/" class="upcoming-btn" target="_blank" rel="noopener">
+        📸 Event Updates on Instagram
+      </a>
+      <a href="https://urbanaut.app/about-themerchantsofhappiness" class="upcoming-btn secondary-link" target="_blank" rel="noopener">
+        🎟 Tickets on Urbanaut
+      </a>
+      <a href="https://wa.me/919883630776" class="upcoming-btn secondary-link" target="_blank" rel="noopener">
+        💬 Pre-order on WhatsApp
+      </a>
+    </div>
   </div>
 </section>
 
@@ -902,10 +1103,10 @@ footer .heart { color: var(--red); }
           I started baking when I was really young — I just loved watching how flour, butter, and sugar could turn into something magical in the oven.
         </p>
         <p>
-          I love sports too — <strong>football, cricket, table tennis</strong> — and being outdoors. But when the weekend comes, I'm not thinking about playgrounds. I'm thinking: <em>what am I going to bake this weekend?</em>
+          I love sports too — <strong>football, cricket, basketball, table tennis</strong> — and being outdoors. But when the weekend comes, I'm not thinking about playgrounds. I'm thinking: <em>what am I going to bake this weekend?</em>
         </p>
         <p>
-          I've put up stalls at <strong>my school</strong> (Inventure Academy) and at <strong>my apartment complex</strong> (Brigade Gateway). Each one teaches me something new. Each one makes me better.
+          I've put up stalls at <strong>my school</strong> (Inventure Academy) and at <strong>my apartment complex</strong> (Brigade Gateway). And I've been part of pop-ups with <strong>The Merchants of Happiness</strong> too — two sold-out so far. Each one teaches me something new. Each one makes me better.
         </p>
         <p>
           One day, I want to go to <strong>French bakery school</strong> and become a world-class baker. ✨ This is just the beginning.
@@ -949,6 +1150,38 @@ footer .heart { color: var(--red); }
       <div class="icon">🍫</div>
       <h3>Homemade chocolate syrup</h3>
       <p>For drizzles, for brownies, for everything. Made from real dark chocolate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="beyond" id="beyond">
+  <div class="beyond-inner">
+    <div class="section-label reveal">~ beyond the oven ~</div>
+    <h2 class="section-title reveal">Not just <em>baking</em></h2>
+    <p class="beyond-intro reveal">When I'm not in the kitchen, you'll find me on a court or a field. Sports teach me the same things baking does — practice, patience and not giving up.</p>
+
+    <div class="beyond-grid">
+      <div class="beyond-card reveal reveal-delay-1">
+        <div class="icon">🏓</div>
+        <div class="badge">CHAMPION</div>
+        <h3>Table Tennis</h3>
+        <p>Under-15 Table Tennis Champion at the Brigade Club tournament.</p>
+      </div>
+      <div class="beyond-card reveal reveal-delay-2">
+        <div class="icon">🏀</div>
+        <h3>Basketball</h3>
+        <p>Always up for a game — basketball is one of my favourite ways to spend a weekend.</p>
+      </div>
+      <div class="beyond-card reveal reveal-delay-3">
+        <div class="icon">🏅</div>
+        <h3>Sports Awards</h3>
+        <p>I've won several sports awards along the way — every one earned by showing up and practising.</p>
+      </div>
+      <div class="beyond-card reveal reveal-delay-4">
+        <div class="icon">⚽🏏</div>
+        <h3>Football &amp; Cricket</h3>
+        <p>Outdoors, with friends, whenever I can. Team sports keep me hungry — for everything.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -997,6 +1230,58 @@ footer .heart { color: var(--red); }
     <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/lucky-chef-hero.jpg')">
       <img src="photos/lucky-chef-hero.jpg" alt="Lucky in chef's apron">
       <div class="label">Behind the Bakes</div>
+    </div>
+  </div>
+
+  <h3 class="gallery-subhead reveal">Fresh from the oven · Winter 2026</h3>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-cinnamon-knots.jpg')">
+      <img src="photos/lucky-cinnamon-knots.jpg" alt="Lucky holding a tray of golden cinnamon knot buns he baked" loading="lazy">
+      <div class="label">Cinnamon Knots</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/lucky-stall-past-popup.jpg')">
+      <img src="photos/lucky-stall-past-popup.jpg" alt="Lucky at a Lucky Bakes pop-up stall with brownies, cookies and chocolate fondue" loading="lazy">
+      <div class="label">At the Stall</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-lattice-pie.jpg')">
+      <img src="photos/lucky-lattice-pie.jpg" alt="Lucky holding a freshly baked lattice-top pie" loading="lazy">
+      <div class="label">Lattice Pie</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/lucky-bagels.jpg')">
+      <img src="photos/lucky-bagels.jpg" alt="Lucky holding a tray of homemade bagels" loading="lazy">
+      <div class="label">Homemade Bagels</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-granola-cups.jpg')">
+      <img src="photos/lucky-granola-cups.jpg" alt="Lucky holding a plate of granola cups topped with fresh fruit" loading="lazy">
+      <div class="label">Granola Fruit Cups</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/choco-chunk-cookies-tray.jpg')">
+      <img src="photos/choco-chunk-cookies-tray.jpg" alt="Tray of golden chocolate chunk cookies fresh from the oven" loading="lazy">
+      <div class="label">Choco Chunk Cookies</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/chocolate-flower-cake.jpg')">
+      <img src="photos/chocolate-flower-cake.jpg" alt="Layered chocolate cake dusted with cocoa and topped with edible flowers" loading="lazy">
+      <div class="label">Chocolate Cake</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/vanilla-sprinkle-cake.jpg')">
+      <img src="photos/vanilla-sprinkle-cake.jpg" alt="Vanilla cake with buttercream piping and rainbow sprinkles" loading="lazy">
+      <div class="label">Sprinkle Cake</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('photos/lucky-banana-bread.jpg')">
+      <img src="photos/lucky-banana-bread.jpg" alt="Lucky with a loaf of freshly baked banana bread" loading="lazy">
+      <div class="label">Banana Bread</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('photos/seeded-loaf.jpg')">
+      <img src="photos/seeded-loaf.jpg" alt="Homemade loaf topped with pumpkin, sesame and flax seeds" loading="lazy">
+      <div class="label">Seeded Loaf</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('photos/lucky-sandwich.jpg')">
+      <img src="photos/lucky-sandwich.jpg" alt="Lucky with a sandwich made on a homemade bun" loading="lazy">
+      <div class="label">Sandwiches</div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('photos/buns-in-the-oven.jpg')">
+      <img src="photos/buns-in-the-oven.jpg" alt="Sesame-topped buns baking in the oven" loading="lazy">
+      <div class="label">In the Oven</div>
     </div>
   </div>
 </section>
@@ -1073,6 +1358,9 @@ footer .heart { color: var(--red); }
         <li>Burger Buns</li>
         <li>Subway-style Sandwich Bread</li>
         <li>Bruschetta Bread</li>
+        <li>Cinnamon Knots</li>
+        <li>Bagels</li>
+        <li>Seeded Loaf</li>
       </ul>
     </div>
     <div class="orders-col reveal reveal-delay-2">
@@ -1083,12 +1371,17 @@ footer .heart { color: var(--red); }
         <li>Choco Chunk Cookies</li>
         <li>Cakes (custom flavours)</li>
         <li>Strawberry Tarts</li>
+        <li>Chocolate Cake</li>
+        <li>Lattice Pie</li>
+        <li>Granola Fruit Cups</li>
+        <li>Nutella Sandwich</li>
       </ul>
     </div>
     <div class="orders-col reveal reveal-delay-3">
       <h3>🍔 Savoury</h3>
       <ul>
         <li>Homemade Pizza</li>
+        <li>Sandwiches</li>
         <li>Burgers (with my McDonald's-style sauce)</li>
       </ul>
     </div>
