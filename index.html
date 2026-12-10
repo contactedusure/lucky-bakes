@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lucky Bakes — Hi, I'm Lucky!</title>
+<title>Lucky Bakes Bengaluru — Homemade Cakes, Breads & Brownies</title>
 <meta name="description" content="Hi! I'm Lucky, a 12-year-old baker from Bengaluru. Everything I make is from scratch — even the Biscoff spread. Welcome to Lucky Bakes.">
-<meta property="og:title" content="Lucky Bakes — Hi, I'm Lucky!">
+<meta property="og:title" content="Lucky Bakes Bengaluru — Homemade Cakes, Breads &amp; Brownies">
 <meta property="og:description" content="12-year-old baker. Everything from scratch. Even the Biscoff spread.">
 <meta property="og:image" content="https://luckybakes.in/photos/lucky-chef-hero.jpg">
 <meta property="og:url" content="https://luckybakes.in/">
@@ -24,6 +24,30 @@
   var h = location.hash.replace('#', '');
   if (h && map[h]) location.replace(map[h] + '#' + h);
 })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://luckybakes.in/#website",
+      "url": "https://luckybakes.in/",
+      "name": "Lucky Bakes",
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://luckybakes.in/#org",
+      "name": "Lucky Bakes",
+      "url": "https://luckybakes.in/",
+      "logo": "https://luckybakes.in/photos/lucky-chef-hero.jpg",
+      "description": "Homemade cakes, breads, brownies and cookies, made from scratch in Bengaluru.",
+      "areaServed": "Bengaluru",
+      "telephone": "+919883630776"
+    }
+  ]
+}
 </script>
 </head>
 <body>
